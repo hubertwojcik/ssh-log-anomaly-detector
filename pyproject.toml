@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssh-anomaly-detector"
+version = "0.1.0"
+description = "Detects suspicious SSH activity in auth.log using heuristics and an Isolation Forest model."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name= "Hubert Wójcik", email= "hwojcikk@gmail.com"}
+]
+dependencies = [
+ "pandas",
+ "scikit-learn",
+ "click",
+ "rich"
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+ssh-anomaly = "ssh_anomaly.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
